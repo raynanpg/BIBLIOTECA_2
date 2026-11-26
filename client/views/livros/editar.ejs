@@ -1,0 +1,74 @@
+<!-- IMPORTAÇÃO DO HEADER -->
+<%- include('../partials/header') %>
+
+<main class="container my-2 flex-grow-1">
+  <h1 class="fg-accent fs-6x1">EDIÇÃO DE LIVRO</h1>
+
+  <div class="d-flex flex-column">
+    <form action="/livros/editar/<%= livro.id_livro %>" method="post">
+
+      <div class="form-group">
+        <label for="titulo"> Título: </label>
+        <input
+          type="text"
+          name="titulo"
+          id="titulo"
+          class="form-control"
+          required
+          value="<%= livro.titulo %>"
+        />
+      </div>
+
+      <div class="form-group">
+        <label for="autor"> Autor: </label>
+        <input
+          type="text"
+          name="autor"
+          id="autor"
+          class="form-control"
+          required
+          value="<%= livro.autor %>"
+        />
+      </div>
+
+      <div class="form-group">
+        <label for="genero"> Gênero: </label>
+        <input
+          type="text"
+          name="genero"
+          id="genero"
+          class="form-control"
+          required
+          value="<%= livro.genero %>"
+        />
+      </div>
+
+      <div class="form-group">
+        <label for="ano_publicacao"> Data de Publicação: </label>
+        <input
+          type="date"
+          name="ano_publicacao"
+          id="ano_publicacao"
+          class="form-control"
+          required
+          value="<%= livro.ano_publicacao ? new Date(livro.ano_publicacao).toISOString().split('T')[0] : '' %>"
+        />
+      </div>
+
+      <div class="form-group">
+        <label for="esta_disponivel"> Disponível: </label>
+        <select name="esta_disponivel" id="esta_disponivel" class="form-control">
+          <option value="1" <%= livro.esta_disponivel == 1 ? 'selected' : '' %>>Sim</option>
+          <option value="0" <%= livro.esta_disponivel == 0 ? 'selected' : '' %>>Não</option>
+        </select>
+      </div>
+
+      <button type="submit" class="btn-subtle theme-success mt-3">
+        Confirmar
+      </button>
+    </form>
+  </div>
+</main>
+
+<!-- IMPORTAÇÃO DO FOOTER -->
+<%- include('../partials/footer') %>
