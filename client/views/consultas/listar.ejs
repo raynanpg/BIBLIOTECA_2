@@ -1,0 +1,47 @@
+<%- include('../partials/header') %>
+
+<main class="container my-2 flex-grow-1">
+    <h1 class="text-center">CONSULTAS AGENDADAS</h1>
+
+    <a href="/consultas/cadastrar">
+        <button class="btn btn-primary">+ Nova Consulta</button>
+    </a>
+
+    <table class="table mt-4 table-dark table-bordered border-danger">
+        <thead>
+            <tr>
+                <th>Id</th>
+                <th>Pet</th>
+                <th>Espécie</th>
+                <th>Tutor</th>
+                <th>Data</th>
+                <th>Hora</th>
+                <th>Status</th>
+                <th>Ações</th>
+            </tr>
+        </thead>
+        <tbody>
+            <% listaConsultas.forEach(consulta => { %>
+                <tr>
+                    <td><%= consulta.id_consulta %></td>
+                    <td><%= consulta.nome_pet %></td>
+                    <td><%= consulta.especie %></td>
+                    <td><%= consulta.nome_tutor %></td>
+                    <td><%= new Date(consulta.data_consulta).toLocaleDateString('pt-BR', { timeZone: 'UTC' }) %></td>
+                    <td><%= consulta.hora_consulta.slice(0, 5) %></td>
+                    <td><%= consulta.status %></td>
+                    <td class="d-flex justify-content-center gap-2">
+                        <a href="/consultas/editar/<%= consulta.id_consulta %>">
+                            <button class="btn btn-sm">Editar</button>
+                        </a>
+                        <form action="/consultas/deletar/<%= consulta.id_consulta %>" method="post" onsubmit="return confirm('Deseja excluir esta consulta?')">
+                            <button type="submit" class="btn bg-danger btn-sm">Excluir</button>
+                        </form>
+                    </td>
+                </tr>
+            <% }) %>
+        </tbody>
+    </table>
+</main>
+
+<%- include('../partials/footer') %>

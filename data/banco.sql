@@ -1,100 +1,77 @@
--- BANCO DA BIBLIOTECA
+CREATE DATABASE db_petshop;
 
--- CRIAR O BANCO 
-CREATE DATABASE db_biblioteca;
+USE db_petshop;
 
--- UTILIZAR O BANCO
-USE db_biblioteca;
+CREATE TABLE
+	tb_usuarios (
+		id_usuario INT PRIMARY KEY AUTO_INCREMENT,
+		nome VARCHAR(100) NOT NULL,
+		email VARCHAR(100),
+		senha VARCHAR(100),
+		perfil VARCHAR(50)
+	);
 
--- CRIAR AS TABELAS
+CREATE TABLE
+	tb_pets (
+		id_pet INT PRIMARY KEY AUTO_INCREMENT,
+		nome_pet VARCHAR(100),
+		especie VARCHAR(50),
+		CPF_tutor VARCHAR(50),
+		nome_tutor VARCHAR(100),
+		telefone_tutor VARCHAR(20)
+	);
 
--- CRIAR TABELA USUÁRIOS
-CREATE TABLE tb_usuarios(
-	id_usuario INT PRIMARY KEY AUTO_INCREMENT,
-    nome VARCHAR(45) NOT NULL,
-    email VARCHAR(45),
-    senha VARCHAR(15),
-    perfil VARCHAR(10)
-);
+CREATE TABLE
+	tb_consultas (
+		id_consulta INT PRIMARY KEY AUTO_INCREMENT,
+		id_pet INT NOT NULL,
+		data_consulta DATE,
+		hora_consulta TIME,
+		status VARCHAR(50) DEFAULT 'Agendada',
+		FOREIGN KEY (id_pet) REFERENCES tb_pets (id_pet)
+	);
 
-
--- TABELA LEITOR
-CREATE TABLE tb_leitores(
-	id_leitor INT PRIMARY KEY AUTO_INCREMENT,
-    nome VARCHAR(100) NOT NULL,
-    cpf VARCHAR(15),
-    telefone VARCHAR(15),
-    email VARCHAR(100)
-);
-
-
--- TABELA LIVRO
-CREATE TABLE tb_livros(
-	id_livro INT PRIMARY KEY AUTO_INCREMENT,
-    titulo VARCHAR(100) NOT NULL,
-    autor VARCHAR(100),
-    ano_publicacao DATE,
-	genero VARCHAR(100),
-    esta_disponivel TINYINT
-);
-
-
--- TABELA EMPRÉSTIMO 
-CREATE TABLE tb_emprestimos(
-	id_emprestimo INT PRIMARY KEY AUTO_INCREMENT,
-    dt_emprestimo DATE,
-	dt_previsao_devolucao DATE,      
-	dt_devolucao DATE, 
-    leitor INT,
-    livro INT,
-    -- CHAVES ESTRANGEIRAS
-    FOREIGN KEY (leitor) REFERENCES tb_leitores(id_leitor),
-    FOREIGN KEY (livro)  REFERENCES tb_livros(id_livro)
-);
-
-
--- INSERIR INFORMAÇÕES
--- leitores
-INSERT INTO 
-	tb_leitores(nome, cpf, telefone, email)
-VALUES 
-	("Cristiano", "777", "7777", "cris@gmail.com"),
-	("Ronaldo", "777", "7777", "ronaldo@gmail.com"),
-	("Larissa", "5234", "123456789", "larissa@gmail.com");
-
--- livros
-INSERT INTO 
-	tb_livros(titulo, autor, ano_publicacao, genero, esta_disponivel)
+INSERT INTO
+	tb_usuarios (nome, email, senha, perfil)
 VALUES
-	("Nárnia", "Aslan", "1900-08-25", "Fantasia", 1),	
-	("50 cores", "Fic", "2010-08-25", "Emoção", 1),	
-  	("Dicionário", "Aurélio", "1500-08-25", "Saber", 0);  
-    
--- emprestimos
-INSERT INTO 
-	tb_emprestimos(dt_emprestimo,dt_previsao_devolucao,dt_devolucao,leitor,livro)
+	(
+		'Administrador',
+		'admin@gmail.com',
+		'123',
+		'adm'
+	);
+
+INSERT INTO
+	tb_pets (
+		nome_pet,
+		especie,
+		CPF_tutor,
+		nome_tutor,
+		telefone_tutor
+	)
 VALUES
-	(CURRENT_DATE(), "2026-12-12", "2026-12-13", 1,2),
-	(CURRENT_DATE(), "2026-12-12", "2026-12-13", 2,3),
-	(CURRENT_DATE(), "2026-12-12", "2026-12-13", 3,1);
-    
-    
--- EXCLUIR TABELAS
--- DROP TABLE tb_usuarios;
+	(
+		'Adelaide',
+		'Cachorro',
+		'25527700032',
+		'Priscyla',
+		'(27) 99999-7070'
+	),
+	(
+		'Sifu',
+		'Gato',
+		'13327732135',
+		'Afonso Cláudio da Silva Moura Pinto',
+		'(27) 70707-0770'
+	);
 
--- BUSCAR INFORMAÇÕES
-SELECT * FROM tb_leitores;
-SELECT * FROM tb_livros;
-SELECT * FROM tb_emprestimos;
-
--- JOINS - JUNTAR TABELAS 
-SELECT *
-	FROM tb_emprestimos AS emp
-JOIN 
-	tb_leitores AS le
-ON 
-	emp.leitor = le.id_leitor -- iguala o campo pelo nome das colunas
-JOIN
-	tb_livros AS li
-ON
-	emp.livro = li.id_livro; -- aqui também
+INSERT INTO
+	tb_consultas (
+		id_pet,
+		data_consulta,
+		hora_consulta,
+		motivo,
+		status
+	)
+VALUES
+	(1, '2026-12-12', '13:30:30', 'Agendada');

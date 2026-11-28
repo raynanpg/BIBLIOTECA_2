@@ -1,50 +1,56 @@
-<!-- IMPORTAÇÃO DO HEADER -->
 <%- include('../partials/header') %>
 
-    <main class="container my-2 flex-grow-1">
-        <h1 class="fg-accent fs-6x1"> 
-            ESTOU NA PÁGINA DE CADASTRO DE USUÁRIO 
-        </h1>
+<main class="container my-3 flex-grow-1">
+  <h1 class="text-center mb-3">CADASTRAR NOVO USUÁRIO</h1>
 
-        <!-- CRIAR O FORMULÁRIO DE CADASTRO -->
-        <div class="d-flex flex-column">
-            <!-- action - Fala a rota que o botão vai enviar as informações -->
-            <form action="/usuarios/cadastrar" method="post">
-                
-                <!-- CAIXINHA DE NOME -->
-                <div class="form-group">
-                    <label for="nome"> Nome: </label>
-                    <input type="text" name="nome" id="nome" class="form-control" required>
-                </div>
+  <form action="/usuarios/cadastrar" method="post">
+    <div class="mb-2">
+      <label for="nome" class="form-label">Nome:</label>
+      <input
+        type="text"
+        class="form-control bg-secondary bg-opacity-25 text-light border-secondary rounded-0"
+        name="nome"
+        id="nome"
+        required
+      />
+    </div>
 
-                <!-- CAIXINHA DE EMAIL -->
-                <div class="form-group">
-                    <label for="email"> Email: </label>
-                    <input type="email" name="email" id="email" class="form-control" required>
-                </div>
-            
-                <!-- CAIXINHA DE SENHA -->
-                <div class="form-group">
-                    <label for="senha"> Senha: </label>
-                    <input type="password" name="senha" id="senha" class="form-control" required>
-                </div>
+    <div class="mb-2">
+      <label for="email" class="form-label">Email:</label>
+      <input
+        type="email"
+        class="form-control bg-secondary bg-opacity-25 text-light border-secondary rounded-0"
+        name="email"
+        id="email"
+        required
+      />
+    </div>
 
-                <!-- CAIXINHA DE PERFIL -->
-                <div class="form-group">
-                    <label for="perfil"> Perfil: </label>
-                    <select name="perfil" id="perfil" class="form-control">
-                        <option value="adm"> Administrador</option>
-                        <option value="bibliotecaria"> Bibliotecaria</option>
-                    </select>
-                </div>
+    <div class="mb-2">
+      <label for="senha" class="form-label">Senha:</label>
+      <input
+        type="password"
+        class="form-control bg-secondary bg-opacity-25 text-light border-secondary rounded-0"
+        name="senha"
+        id="senha"
+        required
+      />
+    </div>
 
-                <!-- BOTÃO DE ENVIO -->
-                <button type="submit" class="btn-subtle theme-success mt-3"> 
-                    Cadastrar 
-                </button>                
-            </form>
-        </div>
-    </main>
+    <div class="mb-3">
+      <label for="perfil" class="form-label">Perfil:</label>
+      <input
+        type="text"
+        class="form-control bg-secondary bg-opacity-25 text-light border-secondary rounded-0"
+        name="perfil"
+        id="perfil"
+        placeholder="Ex: adm, funcionario"
+        required
+      />
+    </div>
 
-<!-- IMPORTAÇÃO DO FOOTER -->
+    <button type="submit" class="btn btn-primary px-3 py-1">Cadastrar</button>
+  </form>
+</main>
+
 <%- include('../partials/footer') %>

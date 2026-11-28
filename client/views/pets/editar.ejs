@@ -1,0 +1,39 @@
+<%- include('../partials/header') %>
+
+<main class="container my-2 flex-grow-1">
+    <h1>EDITAR PET</h1>
+
+    <form action="/pets/editar/<%= petEditado.id_pet %>" method="post" class="d-flex flex-column gap-3 mt-3">
+        <div class="form-group">
+            <label for="nome_pet">Nome do Pet:</label>
+            <input type="text" name="nome_pet" id="nome_pet" class="form-control" value="<%= petEditado.nome_pet %>" required>
+        </div>
+
+        <div class="form-group">
+            <label for="especie">Espécie:</label>
+            <select name="especie" id="especie" class="form-control" required>
+                <option value="Cachorro" <%= petEditado.especie === 'Cachorro' ? 'selected' : '' %>>Cachorro</option>
+                <option value="Gato" <%= petEditado.especie === 'Gato' ? 'selected' : '' %>>Gato</option>
+            </select>
+        </div>
+
+        <div class="form-group">
+            <label for="CPF_tutor">CPF do tutor:</label>
+            <input type="text" name="CPF_tutor" id="CPF_tutor" class="form-control" value="<%= petEditado.CPF_tutor %>">
+        </div>
+
+        <div class="form-group">
+            <label for="nome_tutor">Nome do Tutor:</label>
+            <input type="text" name="nome_tutor" id="nome_tutor" class="form-control" value="<%= petEditado.nome_tutor %>" required>
+        </div>
+
+        <div class="form-group">
+            <label for="telefone_tutor">Telefone do Tutor:</label>
+            <input type="text" name="telefone_tutor" id="telefone_tutor" class="form-control" value="<%= petEditado.telefone_tutor %>">
+        </div>
+
+        <button type="submit" class="btn btn-success mt-2">Confirmar</button>
+    </form>
+</main>
+
+<%- include('../partials/footer') %>

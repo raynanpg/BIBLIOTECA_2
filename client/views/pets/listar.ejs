@@ -1,0 +1,45 @@
+<%- include('../partials/header') %>
+
+<main class="container my-2 flex-grow-1">
+    <h1 class="text-center">PETS & TUTORES CADASTRADOS</h1>
+
+    <a href="/pets/cadastrar">
+        <button class="btn btn-primary">+ Novo Pet</button>
+    </a>
+
+    <table class="table mt-4 table-dark table-bordered border-danger">
+        <thead>
+            <tr>
+                <th>Id</th>
+                <th>Nome do Pet</th>
+                <th>Espécie</th>
+                <th>CPF do tutor</th>
+                <th>Tutor</th>
+                <th>Telefone</th>
+                <th>Ações</th>
+            </tr>
+        </thead>
+        <tbody>
+            <% listaPets.forEach(pet => { %>
+                <tr>
+                    <td><%= pet.id_pet %></td>
+                    <td><%= pet.nome_pet %></td>
+                    <td><%= pet.especie %></td>
+                    <td><%= pet.CPF_tutor %></td>
+                    <td><%= pet.nome_tutor %></td>
+                    <td><%= pet.telefone_tutor %></td>
+                    <td class="d-flex justify-content-center gap-2">
+                        <a href="/pets/editar/<%= pet.id_pet %>">
+                            <button class="btn btn-warning btn-sm">Editar</button>
+                        </a>
+                        <form action="/pets/deletar/<%= pet.id_pet %>" method="post" onsubmit="return confirm('Deseja excluir este pet?')">
+                            <button type="submit" class="btn bg-danger btn-sm">Excluir</button>
+                        </form>
+                    </td>
+                </tr>
+            <% }) %>
+        </tbody>
+    </table>
+</main>
+
+<%- include('../partials/footer') %>

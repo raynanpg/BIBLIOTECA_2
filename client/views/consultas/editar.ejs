@@ -1,0 +1,55 @@
+<%- include('../partials/header') %>
+
+<main class="container my-2 flex-grow-1">
+    <h1>EDITAR CONSULTA</h1>
+
+    <form action="/consultas/editar/<%= consultaEditada.id_consulta %>" method="post" class="d-flex flex-column gap-3 mt-3">
+        <div class="form-group">
+            <label for="id_pet">Pet:</label>
+            <select name="id_pet" id="id_pet" class="form-control" required>
+                <% listaPets.forEach(pet => { %>
+                    <option value="<%= pet.id_pet %>" <%= pet.id_pet == consultaEditada.id_pet ? 'selected' : '' %>>
+                        <%= pet.nome_pet %> (Tutor: <%= pet.nome_tutor %>)
+                    </option>
+                <% }) %>
+            </select>
+        </div>
+
+        <div class="form-group">
+            <label for="data_consulta">Data:</label>
+            <input 
+                type="date" 
+                name="data_consulta" 
+                id="data_consulta" 
+                class="form-control" 
+                value="<%= new Date(consultaEditada.data_consulta).toISOString().split('T')[0] %>" 
+                required
+            >
+        </div>
+
+        <div class="form-group">
+            <label for="hora_consulta">Horário:</label>
+            <input 
+                type="time" 
+                name="hora_consulta" 
+                id="hora_consulta" 
+                class="form-control" 
+                value="<%= consultaEditada.hora_consulta %>" 
+                required
+            >
+        </div>
+
+        <div class="form-group">
+            <label for="status">Status:</label>
+            <select name="status" id="status" class="form-control">
+                <option value="Agendada" <%= consultaEditada.status === 'Agendada' ? 'selected' : '' %>>Agendada</option>
+                <option value="Concluída" <%= consultaEditada.status === 'Concluída' ? 'selected' : '' %>>Concluída</option>
+                <option value="Cancelada" <%= consultaEditada.status === 'Cancelada' ? 'selected' : '' %>>Cancelada</option>
+            </select>
+        </div>
+
+        <button type="submit" class="btn btn-success mt-2">Confirmar</button>
+    </form>
+</main>
+
+<%- include('../partials/footer') %>
